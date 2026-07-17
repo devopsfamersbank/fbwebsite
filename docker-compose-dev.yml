@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+   farmersbank:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: devopsfarmersbank/farmersbank:latest   
+    container_name: farmersbank
+    environment:
+      NODE_ENV: production
+      PORT: 1824 
+    ports:
+      - "1824:1824"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:1824/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
